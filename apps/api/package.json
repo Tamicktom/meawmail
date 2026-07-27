@@ -1,0 +1,19 @@
+{
+  "name": "@meawmail/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@meawmail/shared": "workspace:*",
+    "elysia": "^1.4.29"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

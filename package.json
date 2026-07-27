@@ -1,0 +1,17 @@
+{
+  "name": "meawmail",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "bun run --filter @meawmail/api dev",
+    "dev:smtp": "bun run --filter @meawmail/smtp dev",
+    "dev:web": "bun run --filter @meawmail/web dev",
+    "dev:cli": "bun run --filter @meawmail/cli start",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.2"
+  }
+}
