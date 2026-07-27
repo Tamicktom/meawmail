@@ -1,6 +1,15 @@
 //* Libraries imports
-//* Local imports
 import type { HealthResponse } from "@meawmail/shared";
+
+//* Local imports
+import { createApiClient } from "./client";
+
+//* Types imports
+import type { ApiClient } from "./client";
+
+export type { App } from "@meawmail/api";
+export type { ApiClient, CreateApiClientOptions } from "./client";
+export { createApiClient } from "./client";
 
 export type MeawmailClientOptions = {
   apiKey: string;
@@ -8,25 +17,31 @@ export type MeawmailClientOptions = {
 };
 
 export class Meawmail {
-  private readonly apiKey: string;
-  private readonly baseUrl: string;
+  private readonly client: ApiClient;
 
   constructor(options: MeawmailClientOptions) {
-    this.apiKey = options.apiKey;
-    this.baseUrl = options.baseUrl ?? "http://localhost:3000";
+    this.client = createApiClient({
+      baseUrl: options.baseUrl,
+      headers: {
+        Authorization: `Bearer ${options.apiKey}`,
+      },
+    });
+  }
+
+  /** Low-level Eden Treaty client (typed routes). */
+  get api(): ApiClient {
+    return this.client;
   }
 
   async health(): Promise<HealthResponse> {
-    const response = await fetch(`${this.baseUrl}/health`, {
-      headers: {
-        Authorization: `Bearer ${this.apiKey}`,
-      },
-    });
+    const { data, error } = await this.client.health.get();
 
-    if (!response.ok) {
-      throw new Error(`Health check failed with status ${response.status}`);
+    if (error || !data) {
+      throw new Error(
+        `Health check failed with status ${error?.status ?? "unknown"}`,
+      );
     }
 
-    return (await response.json()) as HealthResponse;
+    return data;
   }
 }

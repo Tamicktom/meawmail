@@ -1,8 +1,7 @@
 {
   "extends": "../../tooling/typescript/tsconfig.base.json",
   "compilerOptions": {
-    "types": ["bun"],
-    "rootDir": "src"
+    "types": ["bun"]
   },
-  "include": ["src/**/*", "tests/health.test.ts"]
+  "include": ["src/**/*", "tests/**/*"]
 }

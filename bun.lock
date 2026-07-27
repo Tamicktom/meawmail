@@ -17,6 +17,7 @@
         "elysia": "^1.4.29",
       },
       "devDependencies": {
+        "@elysiajs/eden": "^1.4.9",
         "typescript": "^5.9.2",
       },
     },
@@ -50,6 +51,7 @@
       "name": "@meawmail/web",
       "version": "0.0.0",
       "dependencies": {
+        "@meawmail/sdk": "workspace:*",
         "@meawmail/shared": "workspace:*",
         "react": "^19.1.0",
         "react-dom": "^19.1.0",
@@ -64,7 +66,10 @@
       "name": "@meawmail/sdk",
       "version": "0.0.0",
       "dependencies": {
+        "@elysiajs/eden": "^1.4.9",
+        "@meawmail/api": "workspace:*",
         "@meawmail/shared": "workspace:*",
+        "elysia": "^1.4.29",
       },
       "devDependencies": {
         "typescript": "^5.9.2",
@@ -85,6 +90,8 @@
     "@alcalzone/ansi-tokenize": ["@alcalzone/ansi-tokenize@0.2.5", "", { "dependencies": { "ansi-styles": "^6.2.1", "is-fullwidth-code-point": "^5.0.0" } }, "sha512-3NX/MpTdroi0aKz134A6RC2Gb2iXVECN4QaAXnvCIxxIm3C3AVB1mkUe8NaaiyvOpDfsrqWhYtj+Q6a62RrTsw=="],
 
     "@borewit/text-codec": ["@borewit/text-codec@0.2.2", "", {}, "sha512-DDaRehssg1aNrH4+2hnj1B7vnUGEjU6OIlyRdkMd0aUdIUvKXrJfXsy8LVtXAy7DRvYVluWbMspsRhz2lcW0mQ=="],
+
+    "@elysiajs/eden": ["@elysiajs/eden@1.4.9", "", { "peerDependencies": { "elysia": ">=1.4.19" } }, "sha512-3CKVD4ycVjB8nCNssfmhnUuq3SzSHkUES3v5PNCFr9LxIrx39/HVRAZ8z2sLxrFqzUs48dCBZaxoZzJ5UUVHDA=="],
 
     "@meawmail/api": ["@meawmail/api@workspace:apps/api"],
 

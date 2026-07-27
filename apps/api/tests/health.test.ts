@@ -1,5 +1,6 @@
 //* Libraries imports
 import { describe, expect, it } from "bun:test";
+import { treaty } from "@elysiajs/eden";
 
 //* Local imports
 import { healthResponseSchema } from "@meawmail/shared";
@@ -13,6 +14,17 @@ describe("GET /health", () => {
 
     const body = healthResponseSchema.parse(await res.json());
     expect(body).toEqual({
+      status: "ok",
+      service: "api",
+    });
+  });
+
+  it("is reachable via Eden Treaty with end-to-end types", async () => {
+    const api = treaty(app);
+    const { data, error } = await api.health.get();
+
+    expect(error).toBeNull();
+    expect(data).toEqual({
       status: "ok",
       service: "api",
     });
